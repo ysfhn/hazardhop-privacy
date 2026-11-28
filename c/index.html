@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hazard Hop – Challenge</title>
+<meta name="description" content="Can you beat my score in Hazard Hop? Open the challenge in the game.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hazard Hop">
+<meta property="og:title" content="Hazard Hop – Can you beat my score?">
+<meta property="og:description" content="Tap to open this challenge in Hazard Hop. Hold to charge, release to hop!">
+<meta property="og:image" content="https://ysfhn.github.io/hazardhop-privacy/c/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6839872294">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --ink:#171429; --shadow:#07060d; --paper:#fff1cb; --coral:#ff7759; --gold:#ffc46b; --blue:#4d9de0; --green:#3bb273; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; font-family:-apple-system, system-ui, Roboto, sans-serif; color:var(--paper);
+    background: linear-gradient(#120f22, #2b1640 45%, #6b2148 80%, #c2453f); display:flex; justify-content:center; }
+  main { width:100%; max-width:440px; padding:28px 16px 48px; text-align:center; }
+  .hero { width:100%; height:auto; border:4px solid var(--ink); border-radius:18px; box-shadow:6px 6px 0 var(--shadow); display:block; }
+  h1 { font-size:1.9rem; font-weight:900; margin:22px 0 4px; letter-spacing:.5px; text-shadow:3px 3px 0 var(--shadow); }
+  .sub { margin:0 0 18px; opacity:.85; }
+  .card { background:var(--paper); color:var(--ink); border:4px solid var(--ink); border-radius:16px; box-shadow:6px 6px 0 var(--shadow);
+    padding:14px 16px; margin:0 0 20px; }
+  .label { font-size:.8rem; font-weight:800; text-transform:uppercase; opacity:.6; margin:0; }
+  .score { font-size:2.4rem; font-weight:900; margin:2px 0 8px; color:var(--coral); -webkit-text-stroke:1.5px var(--ink); }
+  code { display:block; font: 700 1rem ui-monospace, Menlo, monospace; word-break:break-all; background:#0001; border-radius:8px; padding:8px; }
+  .btn { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:56px; margin:0 0 14px; padding:10px 16px;
+    border:4px solid var(--ink); border-radius:14px; box-shadow:5px 5px 0 var(--shadow); font-weight:900; font-size:1.1rem;
+    color:#fff; text-decoration:none; cursor:pointer; font-family:inherit; }
+  .btn:active { transform:translate(3px,3px); box-shadow:2px 2px 0 var(--shadow); }
+  .open { background:var(--coral); }
+  .ios { background:var(--blue); }
+  .android { background:var(--green); }
+  .copy { background:var(--paper); color:var(--ink); font-size:1rem; min-height:48px; }
+  .steps { text-align:start; font-size:.92rem; opacity:.9; line-height:1.5; margin:8px 0 0; padding-inline-start:20px; }
+  .hidden { display:none; }
+  footer { margin-top:28px; font-size:.8rem; opacity:.6; }
+  footer a { color:inherit; }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="og.jpg" alt="Hazard Hop" width="1200" height="630">
+  <h1 id="title">Can you beat this?</h1>
+  <p class="sub" id="sub">A friend sent you a Hazard Hop challenge.</p>
+
+  <div class="card hidden" id="card">
+    <p class="label" id="scoreLabel">Score to beat</p>
+    <p class="score" id="score"></p>
+    <p class="label" id="codeLabel">Code</p>
+    <code id="code"></code>
+  </div>
+
+  <a class="btn open" id="open" href="#">▶ <span id="openTxt">Open in game</span></a>
+  <a class="btn ios" id="ios" href="https://apps.apple.com/app/id6839872294"><span id="iosTxt">Download on the App Store</span></a>
+  <a class="btn android" id="android" href="https://play.google.com/store/apps/details?id=com.hankatech.hazardhop">▶ <span id="androidTxt">Get it on Google Play</span></a>
+  <button class="btn copy hidden" id="copy" type="button">⧉ <span id="copyTxt">Copy code</span></button>
+  <ol class="steps hidden" id="steps"><li id="s1"></li><li id="s2"></li></ol>
+
+  <footer><a href="../">Privacy</a> · <a href="../support/">Support</a></footer>
+</main>
+<script>
+(function () {
+  var T = {
+    en: { title: 'Can you beat this?', sub: 'A friend sent you a Hazard Hop challenge.', subLevel: 'A friend made a custom Hazard Hop level for you.',
+          score: 'Score to beat', code: 'Code', open: 'Open in game', ios: 'Download on the App Store', android: 'Get it on Google Play',
+          copy: 'Copy code', copied: 'Copied!', s1: "Don't have the game? Install it, then come back and tap “Open in game”.",
+          s2: 'Or tap “Enter Code” on the game’s home screen and paste the code.' },
+    tr: { title: 'Bunu geçebilir misin?', sub: 'Bir arkadaşın sana Hazard Hop meydan okuması gönderdi.', subLevel: 'Bir arkadaşın senin için özel bir Hazard Hop bölümü yaptı.',
+          score: 'Geçmen gereken skor', code: 'Kod', open: 'Oyunda aç', ios: "App Store'dan indir", android: "Google Play'den al",
+          copy: 'Kodu kopyala', copied: 'Kopyalandı!', s1: 'Oyun yüklü değil mi? Yükle, sonra bu sayfaya dönüp “Oyunda aç”a dokun.',
+          s2: 'Ya da oyunun ana ekranında “Kod Gir”e dokunup kodu yapıştır.' },
+    de: { title: 'Schaffst du das?', sub: 'Ein Freund hat dir eine Hazard-Hop-Herausforderung geschickt.', subLevel: 'Ein Freund hat ein eigenes Hazard-Hop-Level für dich gebaut.',
+          score: 'Zu schlagende Punktzahl', code: 'Code', open: 'Im Spiel öffnen', ios: 'Im App Store laden', android: 'Bei Google Play holen',
+          copy: 'Code kopieren', copied: 'Kopiert!', s1: 'Spiel noch nicht installiert? Installiere es, komm zurück und tippe auf „Im Spiel öffnen“.',
+          s2: 'Oder tippe im Startbildschirm des Spiels auf „Code eingeben“ und füge den Code ein.' },
+    es: { title: '¿Puedes superarlo?', sub: 'Un amigo te envió un reto de Hazard Hop.', subLevel: 'Un amigo creó un nivel de Hazard Hop para ti.',
+          score: 'Puntuación a superar', code: 'Código', open: 'Abrir en el juego', ios: 'Descargar en App Store', android: 'Disponible en Google Play',
+          copy: 'Copiar código', copied: '¡Copiado!', s1: '¿No tienes el juego? Instálalo, vuelve aquí y toca «Abrir en el juego».',
+          s2: 'O toca «Introducir código» en la pantalla principal del juego y pega el código.' },
+    pt: { title: 'Consegue superar?', sub: 'Um amigo enviou um desafio de Hazard Hop.', subLevel: 'Um amigo criou uma fase de Hazard Hop para você.',
+          score: 'Pontuação a superar', code: 'Código', open: 'Abrir no jogo', ios: 'Baixar na App Store', android: 'Disponível no Google Play',
+          copy: 'Copiar código', copied: 'Copiado!', s1: 'Não tem o jogo? Instale, volte aqui e toque em “Abrir no jogo”.',
+          s2: 'Ou toque em “Inserir código” na tela inicial do jogo e cole o código.' },
+    ar: { title: 'هل يمكنك التغلب على هذا؟', sub: 'أرسل لك صديق تحديًا في Hazard Hop.', subLevel: 'صمّم لك صديق مرحلة خاصة في Hazard Hop.',
+          score: 'النتيجة المطلوب تجاوزها', code: 'الرمز', open: 'افتح في اللعبة', ios: 'حمّل من App Store', android: 'احصل عليه من Google Play',
+          copy: 'انسخ الرمز', copied: 'تم النسخ!', s1: 'ليست لديك اللعبة؟ ثبّتها ثم عُد إلى هنا واضغط «افتح في اللعبة».',
+          s2: 'أو اضغط «أدخل رمزًا» في الشاشة الرئيسية للعبة والصق الرمز.' },
+    ja: { title: 'この記録、超えられる？', sub: '友だちから Hazard Hop の挑戦状が届きました。', subLevel: '友だちがあなたのために Hazard Hop のステージを作りました。',
+          score: '目標スコア', code: 'コード', open: 'ゲームで開く', ios: 'App Store でダウンロード', android: 'Google Play で手に入れよう',
+          copy: 'コードをコピー', copied: 'コピーしました！', s1: 'ゲームをまだ持っていない？インストールしてから戻り、「ゲームで開く」をタップ。',
+          s2: 'またはゲームのホーム画面で「コード入力」をタップしてコードを貼り付け。' }
+  };
+  var lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  var t = T[lang] || T.en;
+  document.documentElement.lang = T[lang] ? lang : 'en';
+  if (lang === 'ar') document.documentElement.dir = 'rtl';
+  function set(id, s) { document.getElementById(id).textContent = s; }
+
+  var params = new URLSearchParams(location.search);
+  var raw = params.get('k') || decodeURIComponent(location.hash.replace(/^#/, ''));
+  var code = /^HHL?1-[A-Za-z0-9_-]+$/.test(raw || '') ? raw : null;
+  var isLevel = !!code && /^HHL1-/i.test(code);
+
+  set('title', t.title); set('sub', isLevel ? t.subLevel : t.sub);
+  set('openTxt', t.open); set('iosTxt', t.ios); set('androidTxt', t.android); set('copyTxt', t.copy);
+  set('scoreLabel', t.score); set('codeLabel', t.code); set('s1', t.s1); set('s2', t.s2);
+
+  if (code) {
+    var m = code.toUpperCase().match(/^HH1-[CDE]\d-\d+-[0-9A-Z]+-([0-9A-Z]+)$/);
+    if (m) set('score', parseInt(m[1], 36).toLocaleString());
+    else document.getElementById('scoreLabel').classList.add('hidden');
+    if (!m) document.getElementById('score').classList.add('hidden');
+    set('code', code);
+    ['card', 'copy', 'steps'].forEach(function (id) { document.getElementById(id).classList.remove('hidden'); });
+    document.getElementById('open').href = 'hazardhop://c/' + encodeURIComponent(code);
+  } else {
+    document.getElementById('open').classList.add('hidden');
+  }
+
+  // Kendi platformunun mağazasını öne al, diğerini gizle.
+  var ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+  if (ios) document.getElementById('android').classList.add('hidden');
+  if (android) document.getElementById('ios').classList.add('hidden');
+
+  document.getElementById('copy').addEventListener('click', function () {
+    var done = function () { set('copyTxt', t.copied); setTimeout(function () { set('copyTxt', t.copy); }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, function () {});
+  });
+})();
+</script>
+</body>
+</html>
